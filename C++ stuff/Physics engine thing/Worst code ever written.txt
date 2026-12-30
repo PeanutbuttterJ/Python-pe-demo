@@ -1,0 +1,66 @@
+Worst code ever written
+
+
+uint32_t* manage_objects(float dt){
+    float gap;
+    for (int i = 0; i < object_list.size(); i++){
+        if (object_list[i].is_static) continue;
+        else {
+            object_list[i].center = move(object_list[i],true, dt);
+            std::vector<int> collision = greateroverlaps(object_list[i], object_list[object_list.size() - 1]);
+            if (collision.size() > 0){
+                if (!DepthMeasure){
+                    object_list[i].center[0] = float(object_list[object_list.size() - 1].center[0]);
+                    gap =  float(object_list[i].subboxes[collision[0]].width + 
+                        object_list[object_list.size() - 1].subboxes[collision[1]].width);
+                    if (object_list[i].center[0] < object_list[object_list.size() - 1].center[0] + object_list[object_list.size() - 1].subboxes[collision[1]].offset_x){
+                        object_list[i].center[0] = float(object_list[object_list.size() - 1].center[0]) - gap;
+                    }
+                    else{
+                        object_list[i].center[0] = float(object_list[object_list.size() - 1].center[0]) + gap;
+                    }
+                    object_list[i].velocity[0] *= -(object_list[i].elasticity);
+                }
+                else{
+                    object_list[i].center[1] = float(object_list[object_list.size() - 1].center[1]);
+                    gap =  float(object_list[i].subboxes[collision[0]].width + 
+                        object_list[object_list.size() - 1].subboxes[collision[1]].width);
+                    if (object_list[i].center[1] < object_list[object_list.size() - 1].center[1] + object_list[object_list.size() - 1].subboxes[collision[1]].offset_y){
+                        object_list[i].center[1] = float(object_list[object_list.size() - 1].center[1]) - gap;
+                    }
+                    else{
+                        object_list[i].center[1] = float(object_list[object_list.size() - 1].center[1]) + gap;
+                    }
+                    object_list[i].velocity[1] *= -(object_list[i].elasticity);
+                }
+                object_list[i].nvec = {0,0};
+            };
+        };
+    };
+    return draw();
+}
+
+save for later:
+
+                    object_list[i].center[0] = float(object_list[object_list.size() - 1].center[0]);
+                    gap =  float(object_list[i].subboxes[collision[0]].width + 
+                        object_list[object_list.size() - 1].subboxes[collision[1]].width);
+                    if (object_list[i].center[0] < object_list[object_list.size() - 1].center[0] + object_list[object_list.size() - 1].subboxes[collision[1]].offset_x){
+                        object_list[i].center[0] = object_list[object_list.size() - 1].center[0] + object_list[object_list.size() - 1].subboxes[collision[1]].offset_x - gap;
+                    }
+                    else{
+                        object_list[i].center[0] = object_list[object_list.size() - 1].center[0] + object_list[object_list.size() - 1].subboxes[collision[1]].offset_x + gap;
+                    }
+                    object_list[i].velocity[0] *= -(object_list[i].elasticity);
+                }
+                else{
+                    object_list[i].center[1] = float(object_list[object_list.size() - 1].center[1]);
+                    gap =  float(object_list[i].subboxes[collision[0]].height + 
+                        object_list[object_list.size() - 1].subboxes[collision[1]].height);
+                    if (object_list[i].center[1] < object_list[object_list.size() - 1].center[1] + object_list[object_list.size() - 1].subboxes[collision[1]].offset_y){
+                        object_list[i].center[1] = object_list[object_list.size() - 1].center[1] + object_list[object_list.size() - 1].subboxes[collision[1]].offset_y + gap;
+                    }
+                    else{
+                        object_list[i].center[1] = object_list[object_list.size() - 1].center[1] + object_list[object_list.size() - 1].subboxes[collision[1]].offset_y - gap;
+                    }
+                    object_list[i].velocity[1] *= -(object_list[i].elasticity);
